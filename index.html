@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Öğrenci Takip Paneli</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f2f5; padding: 20px; text-align: center; }
+        .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn { background: #0088cc; color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; margin-top: 10px; }
+        .progress-bar { background: #e0e0e0; border-radius: 10px; height: 20px; width: 100%; margin: 15px 0; }
+        .progress { background: #4caf50; height: 100%; width: 40%; border-radius: 10px; } /* Örnek %40 dolu */
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2 id="welcome-msg">Merhaba!</h2>
+        <p>Haftalık Ödev Tamamlama Oranın:</p>
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+        <p>%40 Tamamlandı</p>
+        <button class="btn" onclick="odevTamamla()">Ödevimi Bitirdim!</button>
+    </div>
+
+    <script>
+        // Telegram verilerini alalım
+        const tele = window.Telegram.WebApp;
+        tele.ready(); // Uygulama hazır mesajı
+
+        // Öğrencinin adını Telegram'dan çekip ekrana yazalım
+        const userName = tele.initDataUnsafe.user ? tele.initDataUnsafe.user.first_name : "Öğrenci";
+        document.getElementById('welcome-msg').innerText = "Selam, " + userName + "! 👋";
+
+        function odevTamamla() {
+            tele.showConfirm("Ödevini bitirdiğini onaylıyor musun?");
+        }
+    </script>
+</body>
+</html>
